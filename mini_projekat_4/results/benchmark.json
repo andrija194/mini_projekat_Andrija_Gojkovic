@@ -1,0 +1,99 @@
+{
+  "date_utc": "2026-12-04T00:39:32.133854+00:00",
+  "python": "3.15.2",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "logical_cpus": 16,
+  "versions": {
+    "numpy": "2.5.5",
+    "dask": "2026.11.0",
+    "matplotlib": "3.11.2"
+  },
+  "arguments": {
+    "small": 2000000,
+    "large": 20000000,
+    "chunk_size": 1000000,
+    "workers": 2,
+    "repeats": 3
+  },
+  "rows": [
+    {
+      "group": "Mali: samo obračun",
+      "n": 2000000,
+      "method": "Python",
+      "seconds": 0.1823804000000564,
+      "speedup": 1.0,
+      "total_cents": 790351904904,
+      "samples": [
+        0.1823804000000564,
+        0.18246380000027784,
+        0.17704670000011902
+      ]
+    },
+    {
+      "group": "Mali: samo obračun",
+      "n": 2000000,
+      "method": "NumPy",
+      "seconds": 0.005177199999707227,
+      "speedup": 35.227613383753784,
+      "total_cents": 790351904904,
+      "samples": [
+        0.005341199999747914,
+        0.005177199999707227,
+        0.004603400000178226
+      ]
+    },
+    {
+      "group": "Veliki: generisanje + obračun",
+      "n": 20000000,
+      "method": "Python streaming",
+      "seconds": 1.9393897999998444,
+      "speedup": 1.0,
+      "total_cents": 7905288609148,
+      "samples": [
+        1.9204064000000471,
+        1.9393897999998444,
+        1.9420112000002518
+      ]
+    },
+    {
+      "group": "Veliki: generisanje + obračun",
+      "n": 20000000,
+      "method": "NumPy streaming",
+      "seconds": 0.198352899999918,
+      "speedup": 9.777471365433255,
+      "total_cents": 7905288609148,
+      "samples": [
+        0.198352899999918,
+        0.19017400000029738,
+        0.19901570000001811
+      ]
+    },
+    {
+      "group": "Veliki: generisanje + obračun",
+      "n": 20000000,
+      "method": "Dask 1 worker",
+      "seconds": 0.21396490000006452,
+      "speedup": 9.064055833453336,
+      "total_cents": 7905288609148,
+      "samples": [
+        0.1957177999997839,
+        0.21491150000019843,
+        0.21396490000006452
+      ]
+    },
+    {
+      "group": "Veliki: generisanje + obračun",
+      "n": 20000000,
+      "method": "Dask 2 workers",
+      "seconds": 0.12811490000012782,
+      "speedup": 15.13789418715473,
+      "total_cents": 7905288609148,
+      "samples": [
+        0.13484779999998864,
+        0.12811490000012782,
+        0.1280522000001838
+      ]
+    }
+  ]
+}
